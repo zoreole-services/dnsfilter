@@ -139,7 +139,7 @@ def execute_bluecat_api(get_bluecat_env_data: Dict[str, str], domain_list: Set[s
             bdds_ids = [srv_id for srv_id, _ in bluecat_server_list]
 
         else:
-            bdds_ids = [srv_id for srv_id, srv_name in bluecat_server_list if srv_name in target_names]
+            bdds_ids = [srv_id for srv_id, srv_name in bluecat_server_list if srv_name.strip().lower() in target_names]
             if len(bdds_ids) == 0:
                 logging.error("The BLUECAT_TARGET_BDDS variable don't match the configured servers or is set to NONE.")
 

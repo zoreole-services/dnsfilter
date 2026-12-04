@@ -134,7 +134,7 @@ All variables must be defined in the environment file located at : env/bluecat.e
 | `BLUECAT_USER` | - | Yes* | BlueCat BAM username |
 | `BLUECAT_PWD` | - | Yes* | BlueCat BAM password |
 | `BLUECAT_IPADDR` | - | Yes* | BlueCat BAM IP address |
-| `BLUECAT_TARGET_BDDS` | - | Yes* | Target BDDS servers (`ALL`, `NONE`, or comma-separated list) |
+| `BLUECAT_TARGET_BDDS` | - | Yes* | Target BDDS servers to deploy to: `ALL`, `NONE`, or a comma-separated list of server **names** as shown in BAM (*Servers* tab), not IP addresses. Matching is case-insensitive, e.g. `ISP DNS 1 BDDS20V,ISP DNS 2 BDDS20V`. |
 | `BLUECAT_RPZONE_NAME` | - | No | Response Policy Zone name |
 | `BLUECAT_API_PROTOCOL` | - | Yes* | Protocol used for API connections. Supported values are http and https. |
 
@@ -144,6 +144,20 @@ All variables must be defined in the environment file located at : env/bluecat.e
 **BlueCat Configuration:**
 
 Ensure an **Response Policy Zone** exists in *DNS > DNS View > RP Zones* and that the policy created by the script (default: `dnsfilter`) is attached to it.
+
+The RP zone itself must have a **DNS deployment role** on the target BDDS (*RP Zones > zone > Deployment Roles*, e.g. Primary on one server and Secondary on the other). A role on the DNS view alone is not enough: without it the RP zone is not deployed and nothing is blocked.
+
+**Least-privilege API user (optional):**
+
+The API user does not need to be an administrator. Set it to *Non-Administrator* (Security Privilege *No Access*, History Privilege *Hide*, Access Type *API*) and grant only these access rights (*object > Details > Access Rights > New Access Right...*):
+
+| Object | Access right |
+|-----------|-------------|
+| Each configuration listed in `BLUECAT_TENANT_NAME` | View |
+| The `dnsfilter` response policy of each configuration | Full Access |
+| Each target BDDS | Full Access + Deployment |
+
+With this setup, create the `dnsfilter` response policy in each configuration beforehand: the script cannot create it without the Add right on the configuration.
 
 
 ### Solution 4: YAMUAPI
