@@ -134,7 +134,7 @@ All variables must be defined in the environment file located at : env/bluecat.e
 | `BLUECAT_USER` | - | Yes* | BlueCat BAM username |
 | `BLUECAT_PWD` | - | Yes* | BlueCat BAM password |
 | `BLUECAT_IPADDR` | - | Yes* | BlueCat BAM IP address |
-| `BLUECAT_TARGET_BDDS` | - | Yes* | Target BDDS servers to deploy to: `ALL`, `NONE`, or a comma-separated list of server **names** as shown in BAM (*Servers* tab), not IP addresses. Matching is case-insensitive, e.g. `ISP DNS 1 BDDS20V,ISP DNS 2 BDDS20V`. |
+| `BLUECAT_TARGET_BDDS` | - | Yes* | Target BDDS servers to deploy to: `ALL`, `NONE`, or a comma-separated list of server **names** as shown in BAM (*Servers* tab), not IP addresses. Matching is case-insensitive, e.g. `ISP DNS 1,ISP DNS 2`. |
 | `BLUECAT_RPZONE_NAME` | - | No | Response Policy Zone name |
 | `BLUECAT_API_PROTOCOL` | - | Yes* | Protocol used for API connections. Supported values are http and https. |
 
